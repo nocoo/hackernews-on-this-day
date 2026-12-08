@@ -1,3 +1,4 @@
+<p align="center"><img src="../assets/brand/icon-rounded.png" alt="Hacker News On This Day" width="128" height="128" /></p>
 <h1 align="center">Hacker News On This Day</h1>
 <p align="center">A time machine for Hacker News: explore the top 5 highest-scored stories on the same UTC date across the previous 15 years.</p>
 <p align="center"><a href="../README.md">简体中文</a></p>
@@ -36,7 +37,7 @@ docker run --rm -p 127.0.0.1:7065:7065 \
 
 ## Development
 
-Requires Node.js 24+ and Bun (local quality gates require Node `>=26.13.0`, Bun `>=1.4.4`, and Gitleaks `>=8.30.1` based on `.mise.toml`, while CI and Docker pin the exact `.mise.toml` versions). In restricted networks, set `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` or pass `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/` to Docker.
+Requires Node.js 24+ and Bun (local quality gates require Node `>=26.14.0`, Bun `>=1.4.4`, and Gitleaks `>=8.30.1` based on `.mise.toml`, while CI and Docker pin the exact `.mise.toml` versions). In restricted networks, set `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` or pass `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/` to Docker.
 
 ```sh
 bun run hooks:install    # install local Git hooks from .githooks
