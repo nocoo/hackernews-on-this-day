@@ -1,3 +1,4 @@
+<p align="center"><img src="assets/brand/icon-rounded.png" alt="Hacker News On This Day" width="128" height="128" /></p>
 <h1 align="center">Hacker News On This Day</h1>
 <p align="center">Hacker News 历史上的今天：按 UTC 日期回溯过去 15 年每年得分最高的 5 篇帖子。</p>
 <p align="center"><a href="docs/README.en.md">English</a></p>
@@ -36,7 +37,7 @@ docker run --rm -p 127.0.0.1:7065:7065 \
 
 ## 开发
 
-开发环境需要 Node.js 24+ 与 Bun（质量门禁使用 `.mise.toml` 指定的 Node `26.13.0` 与 Bun `1.4.4`）。受限网络环境下可设置 `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` 或 Docker `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/`。
+开发环境需要 Node.js 24+ 与 Bun（质量门禁使用 `.mise.toml` 指定的 Node `26.14.0` 与 Bun `1.4.4`）。受限网络环境下可设置 `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` 或 Docker `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/`。
 
 ```sh
 bun run hooks:install    # 安装 .githooks 本地 Git hooks

@@ -1,0 +1,22 @@
+{
+  "study": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/hackernews-on-this-day/2026-11-12-01",
+  "localStudy": "artwork/logo-family/hackernews-on-this-day/2026-11-12-01",
+  "finishing": "02",
+  "model": "gpt-image-2.5-sunburst",
+  "nativeSize": 2048,
+  "rawSha256": "985c841a028dd057d81e9d8da5992fbbdbc7fbd18b298848e1d9872460b8021f",
+  "masters": [
+    {
+      "path": "logo.png",
+      "sha256": "bdb990a07d92a2953d06bb22dd27c5712a6ce12e6bf352bc4d09518e6a6fba5e"
+    },
+    {
+      "path": "assets/brand/icon.png",
+      "sha256": "9a8eefcdcfde73b911a4d2d0695b52980c53a85562b05fafbb0233997adb3090"
+    },
+    {
+      "path": "assets/brand/icon-rounded.png",
+      "sha256": "38d74ecaa365fd0eac714547527f171ec06031680b4b73615594f491a485b16d"
+    }
+  ]
+}
