@@ -7,13 +7,31 @@ command -v timeout >/dev/null || { echo "quality gate: timeout is required" >&2;
 command -v bun >/dev/null || { echo "quality gate: bun is required" >&2; exit 1; }
 command -v node >/dev/null || { echo "quality gate: node is required" >&2; exit 1; }
 command -v gitleaks >/dev/null || { echo "quality gate: gitleaks is required" >&2; exit 1; }
+require_min_version() {
+  local tool=$1 actual=$2 minimum=$3
+  node -e '
+    const parse = (v) => String(v).replace(/^v/, "").split(/[.+-]/).slice(0, 3).map(Number);
+    const a = parse(process.argv[1]);
+    const b = parse(process.argv[2]);
+    if (a.length < 2 || b.length < 2 || a.some(Number.isNaN) || b.some(Number.isNaN)) process.exit(1);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const av = a[i] ?? 0;
+      const bv = b[i] ?? 0;
+      if (av !== bv) process.exit(av > bv ? 0 : 1);
+    }
+  ' "$actual" "$minimum" || { echo "quality gate: $tool >= $minimum is required (found $actual)" >&2; exit 1; }
+}
+
 expected_bun=$(awk -F '"' '/^bun = / {print $2}' .mise.toml)
 expected_node=$(awk -F '"' '/^node = / {print $2}' .mise.toml)
 actual_bun=$(bun --version)
 actual_node=$(node --version)
-[[ -n "$expected_bun" && ( "$actual_bun" == "$expected_bun" || "${actual_bun%.*}" == "${expected_bun%.*}" ) ]] || { echo "quality gate: Bun version mismatch" >&2; exit 1; }
-[[ -n "$expected_node" && ( "$actual_node" == "v$expected_node" || "${actual_node%.*}" == "v${expected_node%.*}" ) ]] || { echo "quality gate: Node version mismatch" >&2; exit 1; }
-[[ "$(gitleaks version)" == "8.30.1" ]] || { echo "quality gate: gitleaks 8.30.1 is required" >&2; exit 1; }
+actual_gitleaks=$(gitleaks version)
+[[ -n "$expected_bun" ]] || { echo "quality gate: bun version missing in .mise.toml" >&2; exit 1; }
+[[ -n "$expected_node" ]] || { echo "quality gate: node version missing in .mise.toml" >&2; exit 1; }
+require_min_version Bun "$actual_bun" "$expected_bun"
+require_min_version Node "$actual_node" "$expected_node"
+require_min_version gitleaks "$actual_gitleaks" "8.30.1"
 
 run() {
   local name=$1 seconds=$2
@@ -29,7 +47,7 @@ elif [[ "$stage" == pre-push ]]; then
   : "${GATE_RANGE:?push range required}"
   command -v osv-scanner >/dev/null || { echo "quality gate: osv-scanner is required" >&2; exit 1; }
   osv_version=$(osv-scanner --version | awk 'NR == 1 {print $NF}')
-  node -e 'const [major, minor] = process.argv[1].split(".").map(Number); if (!Number.isInteger(major) || !Number.isInteger(minor) || major < 2 || (major === 2 && minor < 5)) process.exit(1)' "$osv_version" || { echo "quality gate: osv-scanner >= 2.5 is required" >&2; exit 1; }
+  require_min_version osv-scanner "$osv_version" "2.5"
   run 'G1: pushed secrets' 60 gitleaks git --log-opts="$GATE_RANGE" --no-banner --redact "$GATE_REPO"
 else
   echo "quality gate: invalid stage" >&2

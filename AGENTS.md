@@ -5,7 +5,7 @@ Docs: [README.md](README.md) · [Data Layout](data/README.md) · [Retrospective]
 
 ## Commands
 
-Run from root with `.mise.toml` versions (Bun `1.4.4`, Node `26.14.0`). Browser tests require Playwright Chromium or `CHROME_PATH` pointing to an existing Chromium/Chrome executable.
+Run from root with `.mise.toml` minimum versions (Bun `>=1.4.4`, Node `>=26.14.0`; CI/Docker pin exact `.mise.toml` versions). Browser tests require Playwright Chromium or `CHROME_PATH` pointing to an existing Chromium/Chrome executable.
 
 ```sh
 bun install --frozen-lockfile
@@ -41,7 +41,7 @@ Follows `system1-quality`; CI/CD orchestration lives in [.github/workflows/pipel
 
 - **Exceptions**: `L2 Runtime` is `N/A` (Node/DuckDB verified in `L3`). `P1 Package` builds the Docker image via BuildKit (`scope=hackernews-on-this-day-web`, shared with CD `D2`) and verifies it via `bun run test:container`, aggregated by `Z1` (`nocoo/base-ci/.github/actions/z1-gate`) on the matching SHA.
 - **L1 coverage scope**: `>=90%` statements/functions/lines and `>=85%` branches covers only `src/calendar.ts`, `src/i18n.ts`, `server/api.ts`, and `server/archive.ts`; gate/deployment tests, HTTP entrypoint, UI, and other scripts are outside this denominator.
-- **Local hooks**: Install via `bun run hooks:install` (`.githooks/`). Neither hook reads the worktree; requires Bun `1.4.4`, Node `26.14.0`, Gitleaks `8.30.1`, OSV Scanner `>=2.5` (push), and `actionlint` (workflows).
+- **Local hooks**: Install via `bun run hooks:install` (`.githooks/`). Neither hook reads the worktree; requires Bun `>=1.4.4`, Node `>=26.14.0`, Gitleaks `>=8.30.1`, OSV Scanner `>=2.5` (push), and `actionlint` (workflows).
 - **Pre-commit** (`60s` timeout): Exports staged Git index to a temp dir, installs frozen deps there, and runs `G1/S1/S2/L1` plus `S3` when `.github/workflows/` changes.
 - **Pre-push** (`300s` total): Reads all pushed refs, exports each exact commit to a separate temp dir, scans its `G1` history range, and runs `G2/S1/S2/L1/B1/L3/L4`.
 

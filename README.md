@@ -37,7 +37,7 @@ docker run --rm -p 127.0.0.1:7065:7065 \
 
 ## 开发
 
-开发环境需要 Node.js 24+ 与 Bun（质量门禁使用 `.mise.toml` 指定的 Node `26.14.0` 与 Bun `1.4.4`）。受限网络环境下可设置 `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` 或 Docker `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/`。
+开发环境需要 Node.js 24+ 与 Bun（本地质量门禁要求不低于 `.mise.toml` 指定的 Node `>=26.14.0`、Bun `>=1.4.4` 与 Gitleaks `>=8.30.1`，CI/Docker 仍固定 `.mise.toml` 版本）。受限网络环境下可设置 `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` 或 Docker `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/`。
 
 ```sh
 bun run hooks:install    # 安装 .githooks 本地 Git hooks

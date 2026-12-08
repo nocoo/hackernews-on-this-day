@@ -37,7 +37,7 @@ docker run --rm -p 127.0.0.1:7065:7065 \
 
 ## Development
 
-Requires Node.js 24+ and Bun (quality gates pin Node `26.14.0` and Bun `1.4.4` in `.mise.toml`). In restricted networks, set `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` or pass `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/` to Docker.
+Requires Node.js 24+ and Bun (local quality gates require Node `>=26.14.0`, Bun `>=1.4.4`, and Gitleaks `>=8.30.1` based on `.mise.toml`, while CI and Docker pin the exact `.mise.toml` versions). In restricted networks, set `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` or pass `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/` to Docker.
 
 ```sh
 bun run hooks:install    # install local Git hooks from .githooks
