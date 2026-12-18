@@ -16,7 +16,7 @@ COPY package.json bun.lock ./
 ARG NPM_REGISTRY
 RUN if [ -n "$NPM_REGISTRY" ]; then BUN_CONFIG_REGISTRY="$NPM_REGISTRY" bun install --production --frozen-lockfile; else bun install --production --frozen-lockfile; fi
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production PORT=7065 DATA_DIR=/data
 COPY --from=production-dependencies /app/node_modules ./node_modules
