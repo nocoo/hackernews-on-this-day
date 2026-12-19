@@ -3,6 +3,7 @@
   "version": "0.2.1",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">=24"
   },
@@ -10,15 +11,18 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && vite build --config vite.server.config.ts",
     "start": "node dist/server/index.js",
-    "typecheck": "tsc --noEmit",
-    "lint": "biome check --error-on-warnings . && bun run scripts/quality/check-tests.ts",
-    "check": "bun run lint && bun run typecheck",
+    "typecheck": "bun check --no-script",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script",
     "workflow:lint": "bun run scripts/quality/check-workflows.ts",
     "hooks:install": "bash scripts/quality/install-hooks.sh",
-    "test": "bun run build && vitest run tests",
-    "test:coverage": "vitest run tests/calendar.test.ts tests/quality.test.ts tests/archive.test.ts --coverage",
+    "test": "bun run build && bun test tests",
+    "test:coverage": "bun test tests/calendar.test.ts tests/quality.test.ts tests/archive.test.ts --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage",
     "test:deployment": "node --test scripts/verify-deployment.test.mjs && python3 tests/verify_remote_test.py",
-    "test:integration": "bun run build && vitest run tests/archive.test.ts tests/production.test.ts",
+    "test:integration": "bun run build && bun test tests/archive.test.ts tests/production.test.ts",
     "test:browser": "bun run build && playwright test",
     "test:container": "bun run scripts/container-smoke.ts"
   },
@@ -28,15 +32,12 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.65.2",
+    "@types/bun": "1.5.0",
     "@types/node": "^24.10.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "6.3.1",
-    "@vitest/coverage-v8": "4.1.12",
-    "typescript": "7.0.2",
-    "vite": "8.4.1",
-    "vitest": "^4.1.0"
+    "vite": "8.4.1"
   }
 }

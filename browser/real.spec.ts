@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import packageInfo from "../package.json" with { type: "json" };
 
 test("browses a real isolated Parquet archive through the production API", async ({ page }) => {

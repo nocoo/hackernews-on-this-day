@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
+
 import packageInfo from "../package.json" with { type: "json" };
 import { createArchiveFixture } from "./fixtures/archive";
 import { startFixtureServer } from "./fixtures/server";

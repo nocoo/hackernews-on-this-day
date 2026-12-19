@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { calendarYear, dateLabel, dayOfYear, shiftDay, todayUtc, validDay } from "../src/calendar";
 import { browserLanguage, messages } from "../src/i18n";
 

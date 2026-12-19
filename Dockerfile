@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.4 AS dependencies
+FROM oven/bun:1.5.0 AS dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
 ARG NPM_REGISTRY
@@ -10,7 +10,7 @@ COPY src ./src
 COPY server ./server
 RUN bun run build
 
-FROM oven/bun:1.4.4 AS production-dependencies
+FROM oven/bun:1.5.0 AS production-dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
 ARG NPM_REGISTRY

@@ -1,6 +1,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { chmod } from "node:fs/promises";
+
 import packageInfo from "../package.json" with { type: "json" };
 import { createArchiveFixture } from "../tests/fixtures/archive";
 
@@ -154,7 +155,8 @@ async function cleanup() {
 try {
   await cleanup();
 } catch (error) {
-  if (failed) throw new AggregateError([failure, error], "Container test and cleanup failed");
+  if (failed)
+    throw new AggregateError([failure, error], "Container test and cleanup failed", { cause: error });
   throw error;
 }
 if (failed) throw failure;

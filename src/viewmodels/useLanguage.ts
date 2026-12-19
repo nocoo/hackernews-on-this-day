@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+
 import { browserLanguage, type Language, messages } from "../i18n";
 
 const key = "hntoday-language";
@@ -35,7 +36,9 @@ export function useLanguage() {
     setPreference(value);
     try {
       localStorage.setItem(key, value);
-    } catch {}
+    } catch {
+      return;
+    }
   }, []);
   const language = preference ?? detected;
   return { language, choose, text: messages[language] };

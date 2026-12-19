@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { hasExcludedTests } from "../scripts/quality/check-tests";
 import { validActionReference } from "../scripts/quality/check-workflows";
 

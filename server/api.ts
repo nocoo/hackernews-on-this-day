@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve } from "node:path";
+
 import packageInfo from "../package.json" with { type: "json" };
 import { getDayArchive } from "./archive.ts";
 

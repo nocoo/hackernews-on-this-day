@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+
 import { handleApi } from "./server/api.ts";
 
 export default defineConfig({

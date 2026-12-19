@@ -63,21 +63,41 @@ export XDG_STATE_HOME="$GATE_TMP/state"
 mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$XDG_STATE_HOME"
 run 'Frozen dependency install' 45 bun install --frozen-lockfile
 run 'S1: Types' 30 bun run typecheck
+run 'S2: Format' 30 bun run format
 run 'S2: Lint' 30 bun run lint
+run 'S2: Test declarations' 30 bun run scripts/quality/check-tests.ts
 if [[ "$stage" == pre-commit ]] && printf '%s\n' "${GATE_STAGED_FILES:-}" | grep -q '^.github/workflows/'; then
   command -v actionlint >/dev/null || { echo "quality gate: actionlint is required" >&2; exit 1; }
   run 'S3: Workflow' 30 bun run workflow:lint
 fi
 run 'L1: Unit and coverage' 45 bash -c '
   set -euo pipefail
-  bun run test:coverage | tee "$1"
-  grep -Eq "Tests[[:space:]]+[1-9][0-9]* passed" "$1"
+  bun run test:coverage 2>&1 | tee "$1"
+  grep -Eq "^[[:space:]]*[1-9][0-9]* pass$" "$1"
+  ! grep -Eq "^[[:space:]]*[1-9][0-9]* skip$" "$1"
   test -s coverage/lcov.info
-  grep -q "^SF:src/calendar.ts$" coverage/lcov.info
-  grep -q "^SF:src/i18n.ts$" coverage/lcov.info
-  grep -q "^SF:server/api.ts$" coverage/lcov.info
-  grep -q "^SF:server/archive.ts$" coverage/lcov.info
-  ! grep -Eq "Tests.*[1-9][0-9]* skipped" "$1"
+  bun -e '\''
+    const fs = require("node:fs");
+    const text = fs.readFileSync("coverage/lcov.info", "utf8");
+    const required = new Set(["src/calendar.ts", "src/i18n.ts", "server/api.ts", "server/archive.ts"]);
+    let lf = 0, lh = 0, fnf = 0, fnh = 0;
+    const seen = new Set();
+    for (const line of text.split(/\r?\n/)) {
+      if (line.startsWith("SF:")) seen.add(line.slice(3).trim().replace(/^\.\//, ""));
+      else if (line.startsWith("LF:")) lf += Number(line.slice(3)) || 0;
+      else if (line.startsWith("LH:")) lh += Number(line.slice(3)) || 0;
+      else if (line.startsWith("FNF:")) fnf += Number(line.slice(4)) || 0;
+      else if (line.startsWith("FNH:")) fnh += Number(line.slice(4)) || 0;
+    }
+    const missing = [...required].filter((f) => !seen.has(f));
+    const lp = lf ? (lh / lf) * 100 : 0;
+    const fp = fnf ? (fnh / fnf) * 100 : 0;
+    if (missing.length || lp < 90 || fp < 90) {
+      console.error({ missing, lp, fp, lh, lf, fnh, fnf });
+      process.exit(1);
+    }
+    console.log(`LCOV gate passed: lines ${lp.toFixed(2)}% (${lh}/${lf}), functions ${fp.toFixed(2)}% (${fnh}/${fnf})`);
+  '\''
   bun run test:deployment 2>&1 | tee "$2"
   grep -Eq "tests[[:space:]]+[1-9][0-9]*" "$2"
   grep -Eq "skipped[[:space:]]+0" "$2"
@@ -90,9 +110,9 @@ if [[ "$stage" == pre-push ]]; then
   run 'B1: Build' 60 bun run build
   run 'L3: Integration' 90 bash -c '
     set -euo pipefail
-    bun run test:integration | tee "$1"
-    grep -Eq "Tests[[:space:]]+[1-9][0-9]* passed" "$1"
-    ! grep -Eq "Tests.*[1-9][0-9]* skipped" "$1"
+    bun run test:integration 2>&1 | tee "$1"
+    grep -Eq "^[[:space:]]*[1-9][0-9]* pass$" "$1"
+    ! grep -Eq "^[[:space:]]*[1-9][0-9]* skip$" "$1"
   ' _ "$GATE_TMP/l3.log"
   run 'L4: E2E' 180 bash -c '
     set -euo pipefail

@@ -37,11 +37,11 @@ docker run --rm -p 127.0.0.1:7065:7065 \
 
 ## Development
 
-Requires Node.js 24+ and Bun (local quality gates require Node `>=26.15.1`, Bun `>=1.4.4`, and Gitleaks `>=8.30.1` based on `.mise.toml`, while CI and Docker pin the exact `.mise.toml` versions). In restricted networks, set `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` or pass `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/` to Docker.
+Requires Node.js 24+ and Bun (local quality gates require Node `>=26.15.1`, Bun `>=1.5.0`, and Gitleaks `>=8.30.1` based on `.mise.toml`, while CI and Docker pin the exact `.mise.toml` versions). In restricted networks, set `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` or pass `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/` to Docker.
 
 ```sh
 bun run hooks:install    # install local Git hooks from .githooks
-bun run check            # typecheck (tsc --noEmit) + Biome lint
+bun run check            # bun fmt --check, bun lint, and bun check
 bun run workflow:lint    # validate GitHub Actions workflows and pinned SHAs
 bun run build            # build client and server bundles into dist/
 bun run start            # run production Node server (node dist/server/index.js)
@@ -52,8 +52,8 @@ bun run start            # run production Node server (node dist/server/index.js
 Tests use generated Parquet fixtures in temp directories and never read the local development archive. Browser tests require Playwright Chromium (`bunx playwright install chromium`) or `CHROME_PATH`.
 
 ```sh
-bun run test                 # build and run all Vitest suites
-bun run test:coverage        # unit coverage (>= 95% on 4 core files)
+bun run test                 # build and run all bun test suites
+bun run test:coverage        # unit coverage (aggregate lines/functions >= 90% on 4 core files)
 bun run test:deployment      # release-proof and deployment-verifier tests
 bun run test:integration     # build and run isolated server integration tests
 bun run test:browser         # build and run Playwright E2E on :27065
@@ -64,7 +64,7 @@ bun run test:container       # Docker build and read-only mount smoke test
 
 - **Frontend**: React 19, TypeScript, Vite (MVVM layers: `src/components/`, `src/viewmodels/`, `src/api/`)
 - **Backend & query**: Node.js HTTP API (`server/`), DuckDB (`@duckdb/node-api`)
-- **Quality & testing**: Biome, Vitest (`@vitest/coverage-v8`), Playwright, Docker
+- **Quality & testing**: Bun native toolchain (`bun check` / `bun lint` / `bun fmt` / `bun test`), Playwright, Docker
 
 ## Documentation
 

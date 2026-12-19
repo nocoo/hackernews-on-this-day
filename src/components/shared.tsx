@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+
 import type { Language } from "../i18n";
 import type { Story } from "../model";
 
@@ -14,7 +15,9 @@ export function domain(story: Story): string {
   try {
     const url = new URL(story.url);
     if (url.protocol === "https:" || url.protocol === "http:") return url.hostname;
-  } catch {}
+  } catch {
+    return "news.ycombinator.com";
+  }
   return "news.ycombinator.com";
 }
 

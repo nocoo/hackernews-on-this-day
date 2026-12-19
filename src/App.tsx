@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+
 import packageInfo from "../package.json" with { type: "json" };
 import { calendarYear, dateLabel, dayOfYear, shiftDay } from "./calendar";
 import { Atmosphere, Embers } from "./components/Atmosphere";
@@ -33,7 +34,6 @@ export default function App() {
   const vm = useArchive();
   const { date, today, isToday, years, archive, error, loading, shift, random, setDate, refresh } = vm;
   const { language, choose, text } = useLanguage();
-  const root = document.documentElement;
   const [theme, setTheme] = useState(() =>
     matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
   );
@@ -55,15 +55,17 @@ export default function App() {
   const range = years.length ? `${years.at(-1)?.year} — ${years[0].year}` : "—";
 
   useEffect(() => {
+    const root = document.documentElement;
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
   }, [theme]);
   useEffect(() => {
-    root.lang = language === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
     document.title = `${title} · Hacker News ${text.brand}`;
   }, [title, language, text.brand]);
   useEffect(() => {
     if (!ready) return;
+    const root = document.documentElement;
     root.classList.add("js");
     const reveal = new IntersectionObserver(
       (entries) =>
@@ -98,7 +100,7 @@ export default function App() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setProgress(window.scrollY / Math.max(1, root.scrollHeight - innerHeight));
+      setProgress(window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
       setScrolled(window.scrollY > 12);
       const r = document.getElementById("years")?.getBoundingClientRect();
       setPastHero(Boolean(r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.55));
@@ -131,6 +133,7 @@ export default function App() {
       setTheme(next);
       return;
     }
+    const root = document.documentElement;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document
       .startViewTransition(() => {

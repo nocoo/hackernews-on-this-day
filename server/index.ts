@@ -3,6 +3,7 @@ import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { handleApi } from "./api";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");

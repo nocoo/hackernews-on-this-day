@@ -37,11 +37,11 @@ docker run --rm -p 127.0.0.1:7065:7065 \
 
 ## 开发
 
-开发环境需要 Node.js 24+ 与 Bun（本地质量门禁要求不低于 `.mise.toml` 指定的 Node `>=26.15.1`、Bun `>=1.4.4` 与 Gitleaks `>=8.30.1`，CI/Docker 仍固定 `.mise.toml` 版本）。受限网络环境下可设置 `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` 或 Docker `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/`。
+开发环境需要 Node.js 24+ 与 Bun（本地质量门禁要求不低于 `.mise.toml` 指定的 Node `>=26.15.1`、Bun `>=1.5.0` 与 Gitleaks `>=8.30.1`，CI/Docker 仍固定 `.mise.toml` 版本）。受限网络环境下可设置 `BUN_CONFIG_REGISTRY=https://mirrors.tencent.com/npm/` 或 Docker `--build-arg NPM_REGISTRY=https://mirrors.tencent.com/npm/`。
 
 ```sh
 bun run hooks:install    # 安装 .githooks 本地 Git hooks
-bun run check            # 类型检查（tsc --noEmit）与 Biome lint
+bun run check            # bun fmt --check、bun lint 与 bun check 类型检查
 bun run workflow:lint    # 校验 GitHub Actions workflow 与不可变 SHA
 bun run build            # 构建前端与服务端产物（dist/）
 bun run start            # 启动生产 Node 服务（node dist/server/index.js）
@@ -52,8 +52,8 @@ bun run start            # 启动生产 Node 服务（node dist/server/index.js�
 本地测试使用临时目录中生成的合成 Parquet 数据，不读取开发归档。浏览器测试需预先安装 Playwright Chromium（`bunx playwright install chromium`）或通过 `CHROME_PATH` 指定本地 Chrome。
 
 ```sh
-bun run test                 # 构建并运行全部 Vitest 测试
-bun run test:coverage        # 核心 4 个文件的单元测试覆盖率（要求 >= 95%）
+bun run test                 # 构建并运行全部 bun test 测试
+bun run test:coverage        # 核心 4 个文件的单元测试覆盖率（总量行/函数 >= 90%）
 bun run test:deployment      # 部署与发布校验脚本测试
 bun run test:integration     # 构建并在随机端口运行隔离集成测试
 bun run test:browser         # 构建并在 :27065 运行 Playwright 浏览器 E2E
@@ -64,7 +64,7 @@ bun run test:container       # Docker 镜像构建与只读挂载冒烟测试
 
 - **前端**：React 19、TypeScript、Vite（MVVM 分层：`src/components/`、`src/viewmodels/`、`src/api/`）
 - **服务端与查询**：Node.js HTTP API（`server/`）、DuckDB（`@duckdb/node-api`）
-- **质量与测试**：Biome、Vitest（`@vitest/coverage-v8`）、Playwright、Docker
+- **质量与测试**：Bun 原生工具链（`bun check` / `bun lint` / `bun fmt` / `bun test`）、Playwright、Docker
 
 ## 文档
 
