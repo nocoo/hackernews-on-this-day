@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.2] - 2026-12-19
+
+- Migrate linting, formatting, typechecking, and tests to Bun 1.5.0 (`bunfig.toml`, `@types/bun`, `packageManager`), replacing Biome, Vitest, and TypeScript 7.
+- Pin Bun 1.5.0 in `.mise.toml`, `Dockerfile`, and CI workflows, and bump `nocoo/base-ci` to v2026.28.
+
 ## [0.2.1] - 2026-12-19
 
 - Upgrade Node.js to 26.15.1 (CVE-2026-143945), pin Docker runtime image to node:24.24.0-bookworm-slim digest, and bump base-ci to v2026.27.
