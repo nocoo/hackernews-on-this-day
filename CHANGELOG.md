@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3] - 2026-12-27
+
+- Replace the Node 24 runtime container with a Bun 1.5 AOT binary (`/app/hntoday`) plus external `@duckdb/node-bindings` on `gcr.io/distroless/cc-debian13:nonroot`, eliminating `/tmp` addon extraction and reducing runtime memory and image size.
+- Add `server/main.ts` (`--version`, `--healthcheck`) and `SIGINT`/`SIGTERM` graceful shutdown, and update `Dockerfile`, `deploy/compose.yaml`, `scripts/container-smoke.ts`, and `pipeline.yml` verification commands.
+
 ## [0.2.2] - 2026-12-19
 
 - Migrate linting, formatting, typechecking, and tests to Bun 1.5.0 (`bunfig.toml`, `@types/bun`, `packageManager`), replacing Biome, Vitest, and TypeScript 7.
