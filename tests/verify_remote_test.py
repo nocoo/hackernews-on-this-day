@@ -70,7 +70,7 @@ def run_remote(*, writable=False, revision=SHA, image_revision=SHA, container_re
             return json.dumps([image])
         if command == ["docker", "inspect", "hntoday-app"]:
             return json.dumps([container])
-        if command[:4] == ["docker", "exec", "hntoday-app", "node"]:
+        if command == ["docker", "exec", "hntoday-app", "/app/hntoday", "--version"]:
             return VERSION
         raise AssertionError("Unexpected Docker command")
 

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { handleApi } from "./api";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const root = resolve(process.env.STATIC_DIR ?? join(dirname(fileURLToPath(import.meta.url)), ".."));
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -52,3 +52,9 @@ server.listen(Number(process.env.PORT ?? 7065), process.env.HOST ?? "0.0.0.0", (
   if (!address || typeof address === "string") throw new Error("Missing server address");
   console.log(`Hacker News On This Day listening on ${address.port}`);
 });
+
+const shutdown = () => {
+  server.close(() => process.exit(0));
+};
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

@@ -31,7 +31,13 @@ try {
     execFileSync("docker", [...build, "."], { stdio: "inherit", timeout: 600_000 });
     built = true;
   }
-  docker(["run", "--rm", "--entrypoint", "sh", tag, "-c", "test ! -e /data"]);
+  const probe = docker(["create", tag]);
+  try {
+    const copy = spawnSync("docker", ["cp", `${probe}:/data`, "-"], { stdio: "ignore" });
+    if (copy.status === 0) throw new Error("Archive data directory must not be baked into the image");
+  } finally {
+    docker(["rm", "--force", probe]);
+  }
   docker(["network", "create", network]);
   networkCreated = true;
   container = true;
@@ -105,16 +111,17 @@ try {
   }>;
   if (!mounts.some((mount) => mount.Destination === "/data" && !mount.RW))
     throw new Error("Archive mount is not read-only");
+  const containerVersion = docker(["exec", name, "/app/hntoday", "--version"]);
+  if (containerVersion !== packageInfo.version) throw new Error("Container version mismatch");
   docker([
     "run",
     "--rm",
     "--network",
     network,
-    "--entrypoint",
-    "node",
     tag,
-    "-e",
-    `fetch('http://hntoday-app:7065/api/live').then(r=>r.json()).then(j=>{if(j.revision!=='${revision}')process.exit(1)}).catch(()=>process.exit(1))`,
+    "--healthcheck",
+    "http://hntoday-app:7065/api/live",
+    revision,
   ]);
   console.log(`Container smoke passed: revision ${revision}, ${data.years.length} years, read-only fixture`);
 } catch (error) {

@@ -61,7 +61,7 @@ jobs:
                 or 'APP_REVISION=' + source not in container['Config'].get('Env', [])):
             raise SystemExit('Running container does not match the verified image and revision')
         version = subprocess.check_output(
-            ['docker', 'exec', 'hntoday-app', 'node', '-p', "JSON.parse(require('fs').readFileSync('/app/package.json')).version"],
+            ['docker', 'exec', 'hntoday-app', '/app/hntoday', '--version'],
             text=True,
         ).strip()
         if not re.fullmatch(r'\d+\.\d+\.\d+', version):
