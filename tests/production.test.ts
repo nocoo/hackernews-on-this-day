@@ -36,6 +36,11 @@ describe("production server with an isolated Parquet archive", () => {
 
   it("queries real Parquet over HTTP and ranks only stories", async () => {
     const live = await fetch(`${server.url}/api/live`);
+    expect(live.status).toBe(200);
+    expect(live.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(live.headers.get("cache-control")).toBe("no-store");
+    expect(live.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(live.headers.get("x-robots-tag")).toBe("noindex");
     expect(await live.json()).toEqual({
       status: "ok",
       component: "hntoday",

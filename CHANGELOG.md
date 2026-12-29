@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.4] - 2026-12-29
+
+- Align `/api/live` response headers with `system1-live` (`X-Content-Type-Options: nosniff`, `X-Robots-Tag: noindex`).
+
 ## [0.2.3] - 2026-12-27
 
 - Replace the Node 24 runtime container with a Bun 1.5 AOT binary (`/app/hntoday`) plus external `@duckdb/node-bindings` on `gcr.io/distroless/cc-debian13:nonroot`, eliminating `/tmp` addon extraction and reducing runtime memory and image size.

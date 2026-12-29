@@ -4,8 +4,12 @@ import { resolve } from "node:path";
 import packageInfo from "../package.json" with { type: "json" };
 import { getDayArchive } from "./archive.ts";
 
-function json(res: ServerResponse, status: number, body: unknown) {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+function json(res: ServerResponse, status: number, body: unknown, extraHeaders?: Record<string, string>) {
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    ...extraHeaders,
+  });
   res.end(JSON.stringify(body));
 }
 
@@ -17,12 +21,20 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse): Prom
     return true;
   }
   if (url.pathname === "/api/live") {
-    json(res, 200, {
-      status: "ok",
-      component: "hntoday",
-      version: packageInfo.version,
-      revision: process.env.APP_REVISION || null,
-    });
+    json(
+      res,
+      200,
+      {
+        status: "ok",
+        component: "hntoday",
+        version: packageInfo.version,
+        revision: process.env.APP_REVISION || null,
+      },
+      {
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex",
+      },
+    );
     return true;
   }
   if (url.pathname !== "/api/day") {
